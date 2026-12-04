@@ -11,10 +11,10 @@ the AES content key.
 - Release `v1.0.0`: Setup + APK + metadata only (no Portable, no resource pack).
 - `GTSP_PACK_CONTENT_KEY` Actions secret: configured.
 - CI: passing.
-- SignPath: application not submitted yet. Blockers:
-  1. the GitHub account must enable two-factor authentication;
-  2. the form asks for the applicant's first name, last name, and email;
-  3. the form has reCAPTCHA, so it is submitted interactively in a browser.
+- SignPath: application **submitted 2026-12-05** via the official form
+  (reCAPTCHA completed manually; Mullvad VPN used for access). Awaiting manual
+  review, typically 1–2 weeks. Watch `2257706570@qq.com`, including the spam
+  folder.
 - Local verification: release Setup was downloaded from GitHub, SHA-256 matched,
   installed, launched, and loaded the resource pack; the downloaded APK was
   installed on an emulator and launched successfully.
