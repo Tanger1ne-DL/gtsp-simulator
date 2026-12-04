@@ -4,6 +4,11 @@ GTSP Simulator is the code-only desktop/Android shell for the GreyThroat
 Stronghold Protocol simulator. The repository contains original application
 code, not game artwork or game data.
 
+- Download: <https://github.com/Tanger1ne-DL/gtsp-simulator/releases/latest>
+- Download page: <https://tanger1ne-dl.github.io/gtsp-simulator/>
+- Privacy policy: <https://tanger1ne-dl.github.io/gtsp-simulator/privacy.html>
+- Code signing policy: [`CODE_SIGNING.md`](CODE_SIGNING.md)
+
 The app is split into two independent parts:
 
 - **Code package**: Electron Windows app / Android WebView APK. Small, MIT
@@ -235,7 +240,11 @@ components. A fan project for a commercial game may still face IP/trademark
 review even when art/data are excluded. See `docs/SIGNPATH.md`.
 
 Local builds are unsigned until a certificate/SignPath integration is added.
-See `docs/PUBLISHING.md` for the repository/release/SignPath checklist.
+The SignPath Foundation application is pending; see `CODE_SIGNING.md` for the
+signing policy and `docs/PUBLISHING.md` for the repository/release checklist.
+The download page states that Windows signing is being applied for through the
+SignPath Foundation. If approved, signed artifacts will be built only by GitHub
+Actions from this repository.
 
 ## Data sources and attribution
 

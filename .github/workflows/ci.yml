@@ -18,6 +18,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - uses: astral-sh/setup-uv@v5
       - run: npm ci
       - name: Unit tests
         run: npm test

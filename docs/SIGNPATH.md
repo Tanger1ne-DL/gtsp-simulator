@@ -2,18 +2,21 @@
 
 ## Short answer
 
-Yes, you can apply to SignPath Foundation's free open-source signing program,
-but this project is not eligible yet and approval is not guaranteed.
+The project now has a public source repository, an MIT license, a public
+download page, and a GitHub Release. The SignPath Foundation application is
+being prepared; approval is not guaranteed.
 
-Current gaps:
+Current status:
 
-- No public source repository.
-- No OSI-approved license in the repository yet (MIT is provided here).
-- No public download page/description.
-- No active public release history.
+- Public repository: <https://github.com/Tanger1ne-DL/gtsp-simulator>
+- Download page: <https://tanger1ne-dl.github.io/gtsp-simulator/>
+- License: MIT (`LICENSE`).
+- Release: `v1.0.0`, code-only Setup + APK.
+- Open blocker: the GitHub account must enable two-factor authentication
+  before applying.
 - The original fan app contained Arknights/PRTS artwork and game data. Those are
-  now excluded from the code repo/installers and live in separate resource
-  packs, which is required for a clean signed artifact.
+  excluded from the code repo/installers and live in separate resource packs,
+  which is required for a clean signed artifact.
 - A fan project for a commercial game may still face IP/trademark review even
   when art/data are excluded. SignPath signing does not grant rights to the
   game IP.

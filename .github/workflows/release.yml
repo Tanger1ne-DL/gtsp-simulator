@@ -1,12 +1,12 @@
-name: Release
+name: Release build (manual)
 
+# Manual only. Publishing a GitHub Release is done deliberately from the
+# maintainer's machine so that tag pushes cannot add or replace release assets.
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -37,16 +37,12 @@ jobs:
           [IO.File]::WriteAllBytes((Join-Path $PWD "web/pack-key.bin"), $masked)
       - name: Build unsigned Windows artifacts
         run: npm run build:pc
-      - name: Upload release artifacts
-        uses: softprops/action-gh-release@v2
+      - name: Upload unsigned artifacts
+        uses: actions/upload-artifact@v4
         with:
-          draft: true
-          files: |
+          name: gtsp-unsigned-windows
+          path: |
             dist/*.exe
             dist/latest.yml
             dist/*.blockmap
-          body: |
-            Code-only GTSP Simulator release.
-
-            Resource packs are distributed separately and are not included in
-            this release. See ASSETS_POLICY.md.
+          if-no-files-found: error

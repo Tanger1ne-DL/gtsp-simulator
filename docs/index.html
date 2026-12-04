@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTSP Simulator — 卫戍协议模拟器</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #06090c;
+    --panel: #0c1419;
+    --line: #1d3a42;
+    --text: #eaf6f7;
+    --muted: #9fc4c8;
+    --cyan: #bff9ff;
+    --gold: #f0cf8a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 20% 0%, #10252c 0, var(--bg) 46%);
+    color: var(--text);
+    font: 16px/1.75 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 22px 80px; }
+  h1 { margin: 0 0 6px; font-size: 34px; letter-spacing: .04em; color: var(--cyan); }
+  .sub { margin: 0 0 30px; color: var(--muted); }
+  h2 { margin: 36px 0 12px; font-size: 20px; color: var(--cyan); }
+  .panel {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(18,34,40,.9), rgba(8,13,17,.92));
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+  .free { color: var(--gold); font-weight: 700; font-size: 18px; }
+  .warn { border-color: #6b4b1f; }
+  a { color: #8fe8f2; }
+  ul { padding-left: 1.3em; }
+  code { color: #d7f8fb; background: #102027; padding: 1px 5px; border-radius: 4px; }
+  footer { margin-top: 40px; color: #6f8f93; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GTSP Simulator</h1>
+  <p class="sub">《卫戍协议》阵容模拟器 · 仅代码客户端（Windows / Android）</p>
+
+  <div class="panel warn">
+    <p class="free">完全免费 · 严禁转售、商用或用于其他用途</p>
+    <p>仅用于提升《卫戍协议》游玩体验、帮助新玩家快速上手。本项目是非官方粉丝工具，与 Hypergryph / PRTS 无隶属关系。</p>
+  </div>
+
+  <h2>下载</h2>
+  <div class="panel">
+    <ul>
+      <li><a href="https://github.com/Tanger1ne-DL/gtsp-simulator/releases/latest">GitHub Releases</a> — Windows 安装版、Android APK、校验和。</li>
+      <li><a href="https://github.com/Tanger1ne-DL/gtsp-simulator">源代码</a> — MIT 许可证。</li>
+    </ul>
+    <p>安装包 / APK 只包含原创代码，不含游戏立绘、图标、文本或数值。首次启动后请单独导入资源包。资源包不在此仓库或 Release 中发布。</p>
+  </div>
+
+  <h2>代码签名</h2>
+  <div class="panel">
+    <p>Windows 代码签名正在申请 <a href="https://signpath.org/">SignPath Foundation</a> 的免费开源签名项目，当前版本尚未签名，SmartScreen 可能提示“未知发布者”。</p>
+    <p>如获批准，将使用：<strong>Free code signing provided by SignPath.io, certificate by SignPath Foundation</strong>。</p>
+    <p>签名只覆盖 CI 从本仓库构建的 Windows 代码；Android APK 使用项目自己的 release keystore；资源包不参与签名。详见 <a href="https://github.com/Tanger1ne-DL/gtsp-simulator/blob/main/CODE_SIGNING.md">CODE_SIGNING.md</a>。</p>
+  </div>
+
+  <h2>数据与版权</h2>
+  <div class="panel">
+    <p>程序代码为 MIT。资源包由发布者从 PRTS gamedata 镜像和 PRTS Wiki 构建，游戏素材版权归原权利方所有；署名不代表授权。请勿转售或商用资源包。</p>
+    <p>隐私说明：<a href="privacy.html">Privacy Policy</a>。</p>
+  </div>
+
+  <footer>
+    GTSP Simulator · code-only build · <a href="https://github.com/Tanger1ne-DL/gtsp-simulator">GitHub</a>
+  </footer>
+</main>
+</body>
+</html>
