@@ -1,0 +1,29 @@
+{
+  "name": "gtsp-simulator",
+  "version": "1.0.0",
+  "description": "GTSP Simulator - code-only desktop shell for the GreyThroat Stronghold Protocol simulator",
+  "author": "GTSP contributors",
+  "main": "src/main/main.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "test": "node --test test/*.test.js",
+    "build:pc": "node tools/check_pack_key.js && electron-builder --win nsis portable --x64 --arm64",
+    "build:x64": "node tools/check_pack_key.js && electron-builder --win nsis portable --x64",
+    "build:arm64": "node tools/check_pack_key.js && electron-builder --win nsis portable --arm64",
+    "pack": "node tools/check_pack_key.js && electron-builder --dir"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11",
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

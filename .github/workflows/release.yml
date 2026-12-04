@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      ELECTRON_MIRROR: https://npmmirror.com/mirrors/electron/
+      ELECTRON_BUILDER_BINARIES_MIRROR: https://npmmirror.com/mirrors/electron-builder-binaries/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Inject resource-pack content key
+        shell: pwsh
+        env:
+          GTSP_PACK_CONTENT_KEY: ${{ secrets.GTSP_PACK_CONTENT_KEY }}
+        run: |
+          if (-not $env:GTSP_PACK_CONTENT_KEY) {
+            throw "GTSP_PACK_CONTENT_KEY is required: without it the client cannot decrypt resource packs."
+          }
+          $raw = [Convert]::FromBase64String($env:GTSP_PACK_CONTENT_KEY.Trim())
+          if ($raw.Length -ne 32) { throw "GTSP_PACK_CONTENT_KEY must be a base64-encoded 32-byte key." }
+          $masked = [byte[]]::new(32)
+          for ($i = 0; $i -lt 32; $i++) { $masked[$i] = $raw[$i] -bxor 0xA7 }
+          [IO.File]::WriteAllBytes((Join-Path $PWD "web/pack-key.bin"), $masked)
+      - name: Build unsigned Windows artifacts
+        run: npm run build:pc
+      - name: Upload release artifacts
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          files: |
+            dist/*.exe
+            dist/latest.yml
+            dist/*.blockmap
+          body: |
+            Code-only GTSP Simulator release.
+
+            Resource packs are distributed separately and are not included in
+            this release. See ASSETS_POLICY.md.

@@ -1,0 +1,50 @@
+appId: com.xiaoyanzi.gtsp
+productName: GTSP Simulator
+copyright: Copyright © 2026 GTSP contributors
+asar: true
+electronLanguages:
+  - zh-CN
+  - en-US
+directories:
+  output: dist
+  buildResources: build
+files:
+  - src/**/*
+  - package.json
+extraResources:
+  - from: web
+    to: web
+  - from: server
+    to: server
+win:
+  icon: build/icon.ico
+  executableName: GTSP-Simulator
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - arm64
+    - target: portable
+      arch:
+        - x64
+        - arm64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: GTSP Simulator
+  include: build/installer.nsh
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerSidebar: build/installerSidebar.bmp
+  uninstallerSidebar: build/uninstallerSidebar.bmp
+  installerHeader: build/installerHeader.bmp
+  artifactName: GTSP-${version}-${arch}-Setup.${ext}
+portable:
+  artifactName: GTSP-${version}-${arch}-Portable.${ext}
+publish:
+  provider: generic
+  url: https://example.invalid/gtsp/pc/
+  publishAutoUpdate: false

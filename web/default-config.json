@@ -1,0 +1,15 @@
+{
+  "packIndexUrl": "",
+  "appUpdate": {
+    "provider": "generic",
+    "url": "",
+    "releaseHistoryUrl": ""
+  },
+  "androidManifestUrl": "",
+  "allowUnsignedLocalPacks": true,
+  "autoCheck": {
+    "pack": true,
+    "app": true
+  },
+  "closeToTray": true
+}

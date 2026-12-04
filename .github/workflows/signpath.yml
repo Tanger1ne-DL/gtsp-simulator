@@ -1,0 +1,62 @@
+name: SignPath (conditional template)
+
+# This workflow is a template. It is intentionally skipped when the SignPath
+# secrets are not configured. Apply to SignPath Foundation first and fill the
+# repository/organization/project/policy/artifact-configuration values.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  sign:
+    if: ${{ secrets.SIGNPATH_API_TOKEN != '' && secrets.SIGNPATH_ORGANIZATION_ID != '' }}
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Inject resource-pack content key
+        shell: pwsh
+        env:
+          GTSP_PACK_CONTENT_KEY: ${{ secrets.GTSP_PACK_CONTENT_KEY }}
+        run: |
+          if (-not $env:GTSP_PACK_CONTENT_KEY) {
+            throw "GTSP_PACK_CONTENT_KEY is required for signed release builds."
+          }
+          $raw = [Convert]::FromBase64String($env:GTSP_PACK_CONTENT_KEY.Trim())
+          if ($raw.Length -ne 32) { throw "GTSP_PACK_CONTENT_KEY must be a base64-encoded 32-byte key." }
+          $masked = [byte[]]::new(32)
+          for ($i = 0; $i -lt 32; $i++) { $masked[$i] = $raw[$i] -bxor 0xA7 }
+          [IO.File]::WriteAllBytes((Join-Path $PWD "web/pack-key.bin"), $masked)
+      - run: npm run build:pc
+      - name: Package unsigned artifacts for signing
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force signpath-input | Out-Null
+          Copy-Item dist\*.exe signpath-input\
+          Compress-Archive -Path signpath-input\* -DestinationPath signpath-input.zip -Force
+      - name: Upload unsigned artifact
+        id: artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gtsp-unsigned-for-signpath
+          path: signpath-input.zip
+      - name: Submit signing request
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ secrets.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ secrets.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ secrets.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ steps.artifact.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
