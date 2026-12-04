@@ -4,6 +4,21 @@ This repository is code-only. Never commit resource packs, `data.json`,
 `data.js`, `web/assets/`, APKs, installers, private signing keys, keystores, or
 the AES content key.
 
+## Current status (2026-12-05)
+
+- Public repo: <https://github.com/Tanger1ne-DL/gtsp-simulator>
+- Download page: <https://tanger1ne-dl.github.io/gtsp-simulator/>
+- Release `v1.0.0`: Setup + APK + metadata only (no Portable, no resource pack).
+- `GTSP_PACK_CONTENT_KEY` Actions secret: configured.
+- CI: passing.
+- SignPath: application not submitted yet. Blockers:
+  1. the GitHub account must enable two-factor authentication;
+  2. the form asks for the applicant's first name, last name, and email;
+  3. the form has reCAPTCHA, so it is submitted interactively in a browser.
+- Local verification: release Setup was downloaded from GitHub, SHA-256 matched,
+  installed, launched, and loaded the resource pack; the downloaded APK was
+  installed on an emulator and launched successfully.
+
 ## 1. Preflight
 
 ```powershell
@@ -74,15 +89,24 @@ keystore and the resource-pack ECDSA private key stay in `F:\GTSP-secrets`.
 
 ## 5. SignPath Foundation application
 
-Apply at <https://signpath.org/> after the public repo and a downloadable
-release exist. Supply:
+Apply at <https://signpath.org/apply.html> after the public repo and a
+downloadable release exist. Enable two-factor authentication on the GitHub
+account first; SignPath requires it.
 
-- repository URL;
-- release/download page URL;
+Supply:
+
+- repository URL: `https://github.com/Tanger1ne-DL/gtsp-simulator`;
+- homepage/download page: `https://tanger1ne-dl.github.io/gtsp-simulator/`;
+- download URL: `https://github.com/Tanger1ne-DL/gtsp-simulator/releases/latest`;
+- privacy policy: `https://tanger1ne-dl.github.io/gtsp-simulator/privacy.html`;
 - MIT license and short project description;
 - statement that the code package contains no game assets or data;
 - explanation that resource packs are separate and not signed by SignPath;
 - build instructions (GitHub Actions, unsigned artifacts).
+
+The form also asks for the applicant's first name, last name, and email, plus
+category, description, reputation, maintainer type, build system, and discovery
+channel. It uses reCAPTCHA, so submit it interactively.
 
 SignPath requires an OSI-approved license, public source, active releases, no
 proprietary components, and ownership of the build. Approval is not guaranteed
