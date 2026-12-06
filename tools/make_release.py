@@ -338,6 +338,12 @@ def make_release(
         source = repo_path / name
         if name == "README.md":
             distribution_readme = repo_path / "docs" / "DISTRIBUTION_README.md"
+            # The public doc must not contain the Baidu share URL/code. A
+            # gitignored local copy is used for the actual distribution when
+            # the publisher has one.
+            local_readme = repo_path / "docs" / "DISTRIBUTION_README.local.md"
+            if local_readme.is_file():
+                distribution_readme = local_readme
             if distribution_readme.is_file():
                 source = distribution_readme
         if source.is_file():

@@ -28,6 +28,7 @@ web/data.js
 web/data.json
 web/pack-key.bin
 web/pack-share.json
+docs/DISTRIBUTION_README.local.md
 assets/
 data.js
 data.json
