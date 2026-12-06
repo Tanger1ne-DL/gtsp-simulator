@@ -8,8 +8,11 @@ the AES content key.
 
 - Public repo: <https://github.com/Tanger1ne-DL/gtsp-simulator>
 - Download page: <https://tanger1ne-dl.github.io/gtsp-simulator/>
-- Release `v1.0.0`: Setup + APK + metadata only (no Portable, no resource pack).
+- Release `v1.0.1`: Setup + APK + metadata only (no Portable, no resource pack).
+  Adds the Baidu resource-pack helper.
 - `GTSP_PACK_CONTENT_KEY` Actions secret: configured.
+- `GTSP_PACK_SHARE_JSON` Actions secret: configure before CI release builds so
+  the Baidu button is included; it is not committed to the public repo.
 - CI: passing.
 - SignPath: application **submitted 2026-12-05** via the official form
   (reCAPTCHA completed manually; Mullvad VPN used for access). Awaiting manual

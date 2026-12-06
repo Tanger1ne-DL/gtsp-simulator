@@ -1491,6 +1491,7 @@
           <div class="gtsp-actions">
             <button class="btn gold" data-action="gtsp-check-pack">检查资源包</button>
             <button class="btn" data-action="gtsp-download-pack">下载并安装</button>
+            <button class="btn" data-action="gtsp-share-pack">从百度网盘获取</button>
             <button class="btn" data-action="gtsp-import-pack">导入本地 zip</button>
             <button class="btn" data-action="gtsp-rollback-pack">回滚</button>
             <button class="btn" data-action="gtsp-open-logs">打开日志</button>
@@ -1549,6 +1550,26 @@
     } else {
       fn();
     }
+  }
+
+  function openPackShare() {
+    if (!window.GTSP_SHARE) {
+      nativeShowError("百度网盘获取功能未加载。");
+      return;
+    }
+    const msg = $("#gtsp-pack-msg");
+    if (msg) msg.textContent = "正在打开百度网盘…";
+    window.GTSP_SHARE.open().then(() => {
+      if (msg) msg.textContent = "已打开百度网盘。登录并下载 zip 后，回到本窗口即可自动发现。";
+      if (window.GTSP_SHARE.canWatch()) {
+        window.GTSP_SHARE.watch((pack) => {
+          if (msg) msg.textContent = "发现资源包：" + (pack.fileName || pack.path) + "，正在准备导入…";
+          confirmPackInstall(() => nativeAction(window.GTSP.importPackFile(pack.path)));
+        });
+      } else if (msg) {
+        msg.textContent = "下载完成后，点「导入本地 zip」，选择下载文件夹里的资源包。";
+      }
+    }).catch((e) => nativeShowError(String((e && e.message) || e)));
   }
 
   function openUpdatePanel() {
@@ -3287,6 +3308,7 @@
         }
         return confirmPackInstall(() => nativeAction(window.GTSP.downloadPack(url)));
       }
+      if (a === "gtsp-share-pack") return openPackShare();
       if (a === "gtsp-import-pack") {
         return confirmPackInstall(() => nativeAction(window.GTSP.importPack()));
       }

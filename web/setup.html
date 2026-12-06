@@ -43,11 +43,29 @@
 
     <div class="setup-actions">
       <button class="btn gold" id="btn-download" type="button">检查并下载资源包</button>
+      <button class="btn" id="btn-share" type="button" hidden>从百度网盘获取资源包</button>
       <button class="btn" id="btn-scan" type="button">自动查找本机资源包</button>
       <button class="btn" id="btn-import" type="button">导入本地资源包</button>
       <button class="btn" id="btn-rollback" type="button">回滚资源包</button>
       <button class="btn" id="btn-enter" type="button" hidden>进入模拟器</button>
       <button class="btn" id="btn-logs" type="button">打开日志</button>
+    </div>
+
+    <div class="setup-share" id="setup-share" hidden>
+      <div class="setup-share-head">
+        <b>从百度网盘获取资源包</b>
+        <span id="share-status">等待开始</span>
+      </div>
+      <ol class="setup-share-steps">
+        <li>点「打开百度网盘下载页」，在浏览器里登录百度账号。</li>
+        <li>点「下载」，等 <code>gtsp-pack-v2-full.zip</code> 下载完成（约 103MB）。</li>
+        <li>回到这里，应用会自动发现资源包；看到后点「导入」即可。</li>
+      </ol>
+      <div class="setup-share-actions">
+        <button class="btn gold" id="btn-share-open" type="button">打开百度网盘下载页</button>
+        <button class="btn" id="btn-share-import" type="button" hidden>导入刚下载的资源包</button>
+      </div>
+      <div class="setup-share-note" id="share-note">百度网盘可能需要登录；下载完成后不要关闭本页。</div>
     </div>
 
     <div class="setup-scan" id="setup-scan" hidden>
@@ -99,6 +117,7 @@
 <script src="native-bridge.js"></script>
 <script src="shell-ui.js"></script>
 <script src="pack-notice.js"></script>
+<script src="pack-share.js"></script>
 <script src="setup.js"></script>
 </body>
 </html>

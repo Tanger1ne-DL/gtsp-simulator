@@ -8,6 +8,9 @@
   var autoEntered = false;
   var scanStarted = false;
   var scanBusy = false;
+  var shareConfig = null;
+  var shareWatcher = null;
+  var sharePack = null;
 
   var $ = function (id) { return document.getElementById(id); };
   var el = {
@@ -20,6 +23,12 @@
     platform: $("platform-name"),
     platformBadge: $("platform-badge"),
     download: $("btn-download"),
+    share: $("btn-share"),
+    sharePanel: $("setup-share"),
+    shareStatus: $("share-status"),
+    shareOpen: $("btn-share-open"),
+    shareImport: $("btn-share-import"),
+    shareNote: $("share-note"),
     scan: $("btn-scan"),
     scanPanel: $("setup-scan"),
     scanTitle: $("scan-title"),
@@ -166,7 +175,55 @@
   }
 
   function setBusy(busy) {
-    [el.download, el.scan, el.import, el.rollback, el.save].forEach(function (b) { if (b) b.disabled = !!busy; });
+    [el.download, el.share, el.scan, el.import, el.rollback, el.save].forEach(function (b) { if (b) b.disabled = !!busy; });
+  }
+
+  function showSharePack(pack) {
+    sharePack = pack;
+    shareWatcher = null;
+    el.shareStatus.textContent = "已发现资源包";
+    el.shareNote.textContent = "文件：" + (pack.fileName || pack.path) + " · 签名有效。点「导入刚下载的资源包」即可安装。";
+    el.shareImport.hidden = false;
+    renderScanResult({ packs: [pack] });
+  }
+
+  function openShare() {
+    if (!window.GTSP_SHARE) {
+      showError("百度网盘获取功能未加载。");
+      return;
+    }
+    showError("");
+    el.sharePanel.hidden = false;
+    el.shareStatus.textContent = "正在打开百度网盘…";
+    el.shareImport.hidden = true;
+    sharePack = null;
+    if (shareWatcher) { shareWatcher.stop(); shareWatcher = null; }
+    window.GTSP_SHARE.open().then(function (cfg) {
+      shareConfig = cfg;
+      el.shareStatus.textContent = "等待下载完成…";
+      el.shareNote.textContent = "已打开百度网盘。登录并下载 zip 后，回到本页即可自动发现。";
+      if (window.GTSP_SHARE.canWatch()) {
+        shareWatcher = window.GTSP_SHARE.watch(function (pack) {
+          showSharePack(pack);
+        });
+        if (!shareWatcher) {
+          el.shareNote.textContent = "下载完成后点「自动查找本机资源包」，或直接点「导入本地资源包」。";
+        }
+      } else {
+        el.shareNote.textContent = "Android 受系统限制不能自动扫描下载目录。下载完成后，点「从下载文件夹导入资源包」选择刚下载的 zip。";
+      }
+    }).catch(function (e) {
+      el.shareStatus.textContent = "打开失败";
+      showError(String(e && e.message || e));
+    });
+  }
+
+  function loadShareConfig() {
+    if (!window.GTSP_SHARE) return;
+    window.GTSP_SHARE.load().then(function (cfg) {
+      shareConfig = cfg;
+      if (cfg && el.share) el.share.hidden = false;
+    });
   }
 
   function render() {
@@ -292,6 +349,12 @@
     confirmInstall(function () { action(G.downloadPack(url)); });
   });
 
+  el.share.addEventListener("click", openShare);
+  el.shareOpen.addEventListener("click", openShare);
+  el.shareImport.addEventListener("click", function () {
+    if (!sharePack) return;
+    confirmInstall(function () { action(G.importPackFile(sharePack.path)); });
+  });
   el.scan.addEventListener("click", function () { runScan(false); });
   el.scanFolder.addEventListener("click", function () { runScan(true); });
   el.import.addEventListener("click", function () {
@@ -313,5 +376,6 @@
     action(G.setSettings(patch));
   });
 
+  loadShareConfig();
   refresh();
 })();

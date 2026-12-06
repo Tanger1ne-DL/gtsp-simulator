@@ -1,6 +1,6 @@
 {
   "name": "gtsp-simulator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "GTSP Simulator - code-only desktop shell for the GreyThroat Stronghold Protocol simulator",
   "author": "GTSP contributors",
   "main": "src/main/main.js",

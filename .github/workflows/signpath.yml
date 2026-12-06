@@ -39,6 +39,16 @@ jobs:
           $missing = $names | Where-Object { -not [Environment]::GetEnvironmentVariable($_) }
           if ($missing) { throw "Missing SignPath secrets: $($missing -join ', ')" }
       - run: npm ci
+      - name: Inject Baidu share config
+        shell: pwsh
+        env:
+          GTSP_PACK_SHARE_JSON: ${{ secrets.GTSP_PACK_SHARE_JSON }}
+        run: |
+          if (-not $env:GTSP_PACK_SHARE_JSON) {
+            Write-Warning "GTSP_PACK_SHARE_JSON is not set; the Baidu share button will be hidden."
+            exit 0
+          }
+          [IO.File]::WriteAllText((Join-Path $PWD "web/pack-share.json"), $env:GTSP_PACK_SHARE_JSON, (New-Object System.Text.UTF8Encoding($false)))
       - name: Inject resource-pack content key
         shell: pwsh
         env:

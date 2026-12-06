@@ -27,6 +27,7 @@ web/assets/
 web/data.js
 web/data.json
 web/pack-key.bin
+web/pack-share.json
 assets/
 data.js
 data.json

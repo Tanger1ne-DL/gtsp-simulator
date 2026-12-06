@@ -549,6 +549,38 @@
   outline: none;
 }
 .gtsp-settings input:focus { border-color: var(--cyan); }
+.setup-share {
+  margin: 14px 0 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line2);
+  border-left: 3px solid var(--gold, #f0cf8a);
+  border-radius: 4px;
+  background: rgba(12, 22, 28, 0.72);
+}
+.setup-share-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.setup-share-head b { color: var(--cyan); font-size: 14px; }
+.setup-share-head span { color: var(--muted); font-size: 12.5px; }
+.setup-share-steps {
+  margin: 0 0 10px;
+  padding-left: 1.4em;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.setup-share-steps code { color: var(--cyan); }
+.setup-share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.setup-share-note {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
 @media (max-width: 760px) {
   .setup-shell { padding-top: 4vh; }
   .setup-grid { grid-template-columns: 1fr 1fr; }

@@ -125,6 +125,10 @@ cannot decrypt resource packs, so CI fails fast instead of producing a broken
 client. The Android build script also requires the key and verifies it against
 `F:\GTSP-secrets\pack-content-key.bin` when that file is present.
 
+The optional `GTSP_PACK_SHARE_JSON` secret injects `web/pack-share.json`
+(provider, URL, extraction code, expected file name/size). If it is absent,
+release workflows warn and build without the Baidu button.
+
 ## Build PC
 
 ```powershell
@@ -220,6 +224,19 @@ resource-pack artwork, which remains subject to the original rights holder.
 
 `ResourcePacks` is intentionally separate: it may contain copyrighted game
 assets, while the code installers/APK do not. Read `ASSETS_POLICY.md`.
+
+## Baidu resource-pack helper
+
+The setup page and the in-app update panel can show a "从百度网盘获取资源包"
+button. It opens a Baidu share link with the extraction code prefilled, then
+watches Downloads on PC and offers to import the downloaded ZIP automatically.
+On Android the user downloads in the browser and uses the existing
+"从下载文件夹导入资源包" picker.
+
+The share URL/code lives in `web/pack-share.json`, which is gitignored. Local
+release builds read it from that file; CI release builds inject it from the
+`GTSP_PACK_SHARE_JSON` repository secret. Without the file/secret the button is
+hidden, so the public source tree never contains the share link.
 
 ## Update model
 
