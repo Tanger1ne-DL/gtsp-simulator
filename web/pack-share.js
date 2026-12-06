@@ -40,7 +40,10 @@
     return load().then(function (data) {
       if (!data) throw new Error("百度网盘链接未配置");
       if (!G || typeof G.openExternal !== "function") throw new Error("当前环境不支持打开外部链接");
-      return G.openExternal(shareUrl()).then(function () { return data; });
+      return G.openExternal(shareUrl()).then(function (result) {
+        if (result && result.mode) data.openMode = result.mode;
+        return data;
+      });
     });
   }
 

@@ -1559,7 +1559,15 @@
     }
     const msg = $("#gtsp-pack-msg");
     if (msg) msg.textContent = "正在打开百度网盘…";
-    window.GTSP_SHARE.open().then(() => {
+    window.GTSP_SHARE.open().then((cfg) => {
+      if (cfg && cfg.openMode === "baidu-missing") {
+        if (msg) msg.textContent = "需要安装百度网盘 App；链接和提取码已复制。安装后可在 App 中打开。";
+        return;
+      }
+      if (cfg && cfg.openMode === "baidu-installed") {
+        if (msg) msg.textContent = "已打开百度网盘 App。下载 zip 后，回到本窗口点「导入本地 zip」。";
+        return;
+      }
       if (msg) msg.textContent = "已打开百度网盘。登录并下载 zip 后，回到本窗口即可自动发现。";
       if (window.GTSP_SHARE.canWatch()) {
         window.GTSP_SHARE.watch((pack) => {

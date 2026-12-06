@@ -16,7 +16,7 @@ window.GTSP.checkAppUpdate(): Promise<State>
 window.GTSP.downloadAppUpdate(): Promise<State>
 window.GTSP.installAppUpdate(): Promise<State>
 window.GTSP.setSettings(patch: object): Promise<State>
-window.GTSP.openExternal(url: string): Promise<void>
+window.GTSP.openExternal(url: string): Promise<{ ok?: boolean; mode?: string }>
 window.GTSP.openLogs(): Promise<void>
 ```
 

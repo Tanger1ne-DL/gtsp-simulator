@@ -39,7 +39,12 @@
     downloadAppUpdate: function () { return call("downloadApk"); },
     installAppUpdate: function () { return call("installApk"); },
     setSettings: function (patch) { return call("setSettings", JSON.stringify(patch || {})); },
-    openExternal: function (url) { return voidCall("openUrl", String(url || "")); },
+    openExternal: function (url) {
+      return call("openUrl", String(url || "")).then(function (res) {
+        if (res && res.ok === false) throw new Error(res.error || "打开链接失败");
+        return res || {};
+      });
+    },
     openLogs: function () { return voidCall("openLogs"); }
   };
 })();

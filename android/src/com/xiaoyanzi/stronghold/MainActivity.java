@@ -5,8 +5,10 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -44,6 +46,8 @@ import java.io.InputStream;
 public final class MainActivity extends Activity {
 
     private static final String LOCAL_HOST = LocalContentClient.HOST;
+    private static final String BAIDU_NETDISK_PACKAGE = "com.baidu.netdisk";
+    private static final String BAIDU_DOWNLOAD_URL = "https://pan.baidu.com/download#android";
 
     private WebView webView;
     private PackStore packStore;
@@ -293,6 +297,72 @@ public final class MainActivity extends Activity {
         } catch (Exception e) {
             GLog.e("cannot open browser", e);
             toast("无法打开浏览器");
+        }
+    }
+
+    /**
+     * Baidu's mobile share page redirects to bdnetdisk:// on its own. Without
+     * the Baidu Netdisk app that lands on ERR_UNKNOWN_URL_SCHEME, so explain
+     * the requirement instead of dropping the user into a broken page.
+     */
+    String openBaiduShare(final String url) {
+        final boolean installed = isPackageInstalled(BAIDU_NETDISK_PACKAGE);
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (installed) {
+                    copyToClipboard(url);
+                    toast("正在打开百度网盘；若无反应，可在 App 中粘贴已复制的链接");
+                    openInBrowser(Uri.parse(url));
+                    return;
+                }
+                copyToClipboard(url);
+                new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("需要百度网盘 App")
+                        .setMessage("安卓端从百度网盘下载资源包需要先安装百度网盘 App。\n\n"
+                                + "链接和提取码已复制到剪贴板。安装后可把链接粘贴到百度网盘 App 中打开；"
+                                + "也可以从 QQ 群或电脑获取资源包，再回到本页点「从下载文件夹导入资源包」。")
+                        .setPositiveButton("去下载百度网盘", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                openInBrowser(Uri.parse(BAIDU_DOWNLOAD_URL));
+                            }
+                        })
+                        .setNeutralButton("仍用浏览器打开", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                openInBrowser(Uri.parse(url));
+                            }
+                        })
+                        .setNegativeButton("取消", null)
+                        .show();
+            }
+        });
+        return installed
+                ? "{\"ok\":true,\"mode\":\"baidu-installed\"}"
+                : "{\"ok\":true,\"mode\":\"baidu-missing\"}";
+    }
+
+    private boolean isPackageInstalled(String packageName) {
+        try {
+            getPackageManager().getPackageInfo(packageName, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        } catch (Exception e) {
+            GLog.w("cannot query package " + packageName + ": " + e.getMessage());
+            return false;
+        }
+    }
+
+    private void copyToClipboard(String text) {
+        try {
+            ClipboardManager manager = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            if (manager != null) {
+                manager.setPrimaryClip(ClipData.newPlainText("GTSP 百度网盘链接", text));
+            }
+        } catch (Exception e) {
+            GLog.w("cannot copy link to clipboard: " + e.getMessage());
         }
     }
 

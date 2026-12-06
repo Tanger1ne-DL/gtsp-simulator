@@ -4,23 +4,25 @@ This repository is code-only. Never commit resource packs, `data.json`,
 `data.js`, `web/assets/`, APKs, installers, private signing keys, keystores, or
 the AES content key.
 
-## Current status (2026-12-05)
+## Current status (2026-12-07)
 
 - Public repo: <https://github.com/Tanger1ne-DL/gtsp-simulator>
 - Download page: <https://tanger1ne-dl.github.io/gtsp-simulator/>
-- Release `v1.0.1`: Setup + APK + metadata only (no Portable, no resource pack).
-  Adds the Baidu resource-pack helper.
+- Release `v1.0.2`: Setup + APK + metadata only (no Portable, no resource pack).
+  Fixes the Android Baidu flow: Baidu's mobile share page force-launches its
+  app, so the client now detects `com.baidu.netdisk`, explains the requirement,
+  copies the link, and offers the official download page when it is missing.
 - `GTSP_PACK_CONTENT_KEY` Actions secret: configured.
-- `GTSP_PACK_SHARE_JSON` Actions secret: configure before CI release builds so
-  the Baidu button is included; it is not committed to the public repo.
+- `GTSP_PACK_SHARE_JSON` Actions secret: configured; not committed to the
+  public repo. CI release builds inject `web/pack-share.json` from it.
 - CI: passing.
-- SignPath: application **submitted 2026-12-05** via the official form
-  (reCAPTCHA completed manually; Mullvad VPN used for access). Awaiting manual
-  review, typically 1–2 weeks. Watch `2257706570@qq.com`, including the spam
-  folder.
-- Local verification: release Setup was downloaded from GitHub, SHA-256 matched,
-  installed, launched, and loaded the resource pack; the downloaded APK was
-  installed on an emulator and launched successfully.
+- SignPath: application **rejected 2026-12-05** for insufficient public
+  visibility/community signals (stars, forks, contributors, external mentions,
+  sustained activity); not a quality judgment. Reapply after building community
+  visibility for 3–6 months, or use a paid signing option.
+- Local verification: 1.0.2 APK installed on an Android 14 emulator; the
+  missing-Baidu-app dialog, copied link, share panel, and official download
+  entry were exercised. PC 1.0.2 Setup starts and loads the installed pack.
 
 ## 1. Preflight
 

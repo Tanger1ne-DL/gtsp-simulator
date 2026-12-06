@@ -468,6 +468,12 @@ public final class GTSPNative {
     public String openUrl(String url) {
         try {
             final String checked = validateExternalUrl(url);
+            // Baidu's mobile share page force-launches its app. Handle it in
+            // the activity so users without the app get an explanation rather
+            // than a browser error page.
+            if (isBaiduShareUrl(checked)) {
+                return activity.openBaiduShare(checked);
+            }
             activity.runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
@@ -483,6 +489,16 @@ public final class GTSPNative {
             return okJson(true, "");
         } catch (IllegalArgumentException e) {
             return okJson(false, e.getMessage());
+        }
+    }
+
+    private static boolean isBaiduShareUrl(String value) {
+        try {
+            URL url = new URL(value);
+            String host = url.getHost() == null ? "" : url.getHost().toLowerCase(Locale.ROOT);
+            return host.equals("pan.baidu.com") || host.equals("yun.baidu.com");
+        } catch (Exception e) {
+            return false;
         }
     }
 

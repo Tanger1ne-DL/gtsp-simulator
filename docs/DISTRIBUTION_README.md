@@ -8,11 +8,11 @@
 ```text
 GT's SP Simulator\
 ├─ PC\
-│  ├─ GTSP-1.0.1-Setup.exe       Windows 安装版（x64 + arm64）
-│  ├─ GTSP-1.0.1-Setup.exe.blockmap
+│  ├─ GTSP-1.0.2-Setup.exe       Windows 安装版（x64 + arm64）
+│  ├─ GTSP-1.0.2-Setup.exe.blockmap
 │  └─ latest.yml                 应用更新清单
 ├─ Android\
-│  ├─ GTSP-1.0.1.apk
+│  ├─ GTSP-1.0.2.apk
 │  ├─ android.json               APK 更新清单
 │  └─ android.json.sig
 ├─ ResourcePacks\
@@ -26,7 +26,7 @@ GT's SP Simulator\
 
 ## PC
 
-1. 运行 `PC\GTSP-1.0.1-Setup.exe` 安装。
+1. 运行 `PC\GTSP-1.0.2-Setup.exe` 安装。
 2. 首次启动会自动扫描应用目录、下载、桌面、文档等常见位置，找到签名资源包后会
    直接列出来，点“导入”即可。
 3. 也可以点「从百度网盘获取资源包」：应用会打开带提取码的百度网盘页面；登录并
@@ -49,14 +49,19 @@ GT's SP Simulator\
 - 链接：<https://pan.baidu.com/s/REDACTED>
 - 提取码：`REDACTED`
 - 文件：`gtsp-pack-v2-full.zip`（102.9MB，SHA-256 `d6eb5bf7…cf23e`）
-- 百度可能要求登录后下载；下载完回到应用，资源管理器会自动发现。
+- 百度可能要求登录后下载；下载完回到应用，PC 端资源管理器会自动发现。
+- Android 端百度手机网页会强制唤起百度网盘 App，因此手机上需要先安装百度网盘 App。
+  未安装时 1.0.2 会弹窗说明并自动复制链接，不会再把用户丢到浏览器的错误页；
+  也可以从 QQ 群或电脑把 zip 传到手机的 Download 文件夹，再用应用内导入。
 
 ## Android
 
-1. 把 `Android\GTSP-1.0.1.apk` 传到手机并安装。这是新的 release 签名；如果装过
+1. 把 `Android\GTSP-1.0.2.apk` 传到手机并安装。这是新的 release 签名；如果装过
    旧的 debug 签名版本，需要先卸载一次（localStorage 会丢，重要卡组请先导出分享码）。
-2. 首次启动点「从百度网盘获取资源包」，在浏览器登录百度并下载 zip；也可以手动把
-   `ResourcePacks\Packs\gtsp-pack-v2-full.zip` 复制到手机的 `Download` 文件夹。
+2. 首次启动点「从百度网盘获取资源包」时，手机需要先安装百度网盘 App：百度手机
+   网页会强制唤起 App，未安装时应用会弹窗说明、自动复制链接，并提供官方下载入口。
+   安装并登录后，在百度网盘 App 中打开复制的链接，把 zip 保存/下载到手机。
+   也可以从 QQ 群或电脑把 `gtsp-pack-v2-full.zip` 复制到手机的 `Download` 文件夹。
 3. 下载完成后点“从下载文件夹导入资源包”，文件选择器会从 Download 开始；选中
    资源包即可。Android 受系统分区存储限制，应用不会自动扫描全盘。
 4. 以后有新的资源包或 APK 时，应用内“更新”面板会读取对应清单并提示下载。

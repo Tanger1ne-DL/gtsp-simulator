@@ -200,6 +200,16 @@
     if (shareWatcher) { shareWatcher.stop(); shareWatcher = null; }
     window.GTSP_SHARE.open().then(function (cfg) {
       shareConfig = cfg;
+      if (cfg && cfg.openMode === "baidu-missing") {
+        el.shareStatus.textContent = "需要安装百度网盘 App";
+        el.shareNote.textContent = "链接和提取码已复制。安装百度网盘 App 后，在 App 中打开复制的链接；也可以从 QQ 群或电脑获取资源包，再点「从下载文件夹导入资源包」。";
+        return;
+      }
+      if (cfg && cfg.openMode === "baidu-installed") {
+        el.shareStatus.textContent = "已打开百度网盘";
+        el.shareNote.textContent = "在百度网盘 App 中保存并下载 zip 后，回到本页点「从下载文件夹导入资源包」。";
+        return;
+      }
       el.shareStatus.textContent = "等待下载完成…";
       el.shareNote.textContent = "已打开百度网盘。登录并下载 zip 后，回到本页即可自动发现。";
       if (window.GTSP_SHARE.canWatch()) {
@@ -210,7 +220,7 @@
           el.shareNote.textContent = "下载完成后点「自动查找本机资源包」，或直接点「导入本地资源包」。";
         }
       } else {
-        el.shareNote.textContent = "Android 受系统限制不能自动扫描下载目录。下载完成后，点「从下载文件夹导入资源包」选择刚下载的 zip。";
+        el.shareNote.textContent = "Android 需要百度网盘 App；下载完成后点「从下载文件夹导入资源包」选择刚下载的 zip。";
       }
     }).catch(function (e) {
       el.shareStatus.textContent = "打开失败";

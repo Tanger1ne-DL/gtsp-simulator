@@ -230,8 +230,15 @@ assets, while the code installers/APK do not. Read `ASSETS_POLICY.md`.
 The setup page and the in-app update panel can show a "从百度网盘获取资源包"
 button. It opens a Baidu share link with the extraction code prefilled, then
 watches Downloads on PC and offers to import the downloaded ZIP automatically.
-On Android the user downloads in the browser and uses the existing
-"从下载文件夹导入资源包" picker.
+
+On Android, Baidu's mobile share page force-launches the Baidu Netdisk app
+(`bdnetdisk://`); without that app the browser stops at
+`ERR_UNKNOWN_URL_SCHEME`. The client checks for `com.baidu.netdisk` before
+opening: if it is missing, it explains the requirement in a native dialog,
+copies the link/extraction code to the clipboard, and offers the official
+Baidu Netdisk download page instead of a dead browser tab. After downloading
+the ZIP in the app (or copying it from a PC/QQ group), the user imports it with
+the existing "从下载文件夹导入资源包" picker.
 
 The share URL/code lives in `web/pack-share.json`, which is gitignored. Local
 release builds read it from that file; CI release builds inject it from the
