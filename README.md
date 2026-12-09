@@ -62,7 +62,7 @@ Android WebView decrypt them per request in memory.
 ## Development
 
 ```powershell
-cd F:\GTSP-electron
+cd F:\GTSP\GTSP-electron
 npm install
 npm run dev
 ```
@@ -85,7 +85,7 @@ The publisher source is the existing full simulator folder (data + assets):
 
 `E:\GreyThroat's Stronghold Protocol Simulator`
 
-Private keys are kept in `F:\GTSP-secrets` and are never committed.
+Private keys are kept in `F:\GTSP\GTSP-secrets` and are never committed.
 
 ```powershell
 uv run --with cryptography python tools\make_pack.py --source "E:\GreyThroat's Stronghold Protocol Simulator" --version 2
@@ -97,10 +97,10 @@ node tools\release-server.js --root release --port 8780
 
 The pack index and pack manifests are signed with an ECDSA P-256 key. The
 public key is `web/pack-public.pem`; the private key is only in
-`F:\GTSP-secrets\pack-signing-key.pem`.
+`F:\GTSP\GTSP-secrets\pack-signing-key.pem`.
 
 Payload files are AES-256-GCM encrypted (`packFormat 2`). The raw 32-byte key
-lives in `F:\GTSP-secrets\pack-content-key.bin`; the client ships an XOR-0xA7
+lives in `F:\GTSP\GTSP-secrets\pack-content-key.bin`; the client ships an XOR-0xA7
 copy at `web/pack-key.bin` (excluded from the public repo). The server and
 Android WebView decrypt per request in memory; direct unzip only yields
 ciphertext.
@@ -116,14 +116,14 @@ Public release builds must not commit `web/pack-key.bin`. Store the raw 32-byte
 key as a base64 secret named `GTSP_PACK_CONTENT_KEY`:
 
 ```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("F:\GTSP-secrets\pack-content-key.bin"))
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("F:\GTSP\GTSP-secrets\pack-content-key.bin"))
 ```
 
 The CI workflows decode the secret, XOR each byte with `0xA7`, and write
 `web/pack-key.bin` before packaging. A build without that file can run but
 cannot decrypt resource packs, so CI fails fast instead of producing a broken
 client. The Android build script also requires the key and verifies it against
-`F:\GTSP-secrets\pack-content-key.bin` when that file is present.
+`F:\GTSP\GTSP-secrets\pack-content-key.bin` when that file is present.
 
 The optional `GTSP_PACK_SHARE_JSON` secret injects `web/pack-share.json`
 (provider, URL, extraction code, expected file name/size). If it is absent,
@@ -163,11 +163,11 @@ in this environment.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\android\build_apk.ps1 `
-  -AppDir F:\GTSP-electron `
+  -AppDir F:\GTSP\GTSP-electron `
   -Sdk "F:\...\c7873094-5ddc-421a-b3a6-f47f7e5c5604\_android_sdk" `
-  -Keystore F:\GTSP-secrets\android-release.keystore `
-  -StorePass (Get-Content F:\GTSP-secrets\android-keystore-password.txt -Raw).Trim() `
-  -KeyPass (Get-Content F:\GTSP-secrets\android-keystore-password.txt -Raw).Trim() `
+  -Keystore F:\GTSP\GTSP-secrets\android-release.keystore `
+  -StorePass (Get-Content F:\GTSP\GTSP-secrets\android-keystore-password.txt -Raw).Trim() `
+  -KeyPass (Get-Content F:\GTSP\GTSP-secrets\android-keystore-password.txt -Raw).Trim() `
   -Alias gtsp-release `
   -VersionCode 220000008 `
   -VersionName 1.0.0
@@ -178,7 +178,7 @@ stored in `android/.version-code` (starting above 220000000). Release builds
 must keep using the same keystore forever, or installed users cannot update.
 
 The new APK uses a **release keystore**. The old debug-signed APK cannot be
-updated in place; uninstall it once. Back up `F:\GTSP-secrets`; losing the
+updated in place; uninstall it once. Back up `F:\GTSP\GTSP-secrets`; losing the
 keystore prevents future APK updates.
 
 ## Distribution

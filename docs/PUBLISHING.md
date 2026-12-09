@@ -27,7 +27,7 @@ the AES content key.
 ## 1. Preflight
 
 ```powershell
-cd F:\GTSP-electron
+cd F:\GTSP\GTSP-electron
 npm test
 node tools\check_code_only.js --dist-root dist --apk android\GTSP-1.0.0.apk
 git status --short
@@ -86,11 +86,11 @@ Only for the maintainer's release builds:
 Generate the content-key secret locally:
 
 ```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("F:\GTSP-secrets\pack-content-key.bin"))
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("F:\GTSP\GTSP-secrets\pack-content-key.bin"))
 ```
 
 Never commit `.github` secrets or the Android keystore. The Android release
-keystore and the resource-pack ECDSA private key stay in `F:\GTSP-secrets`.
+keystore and the resource-pack ECDSA private key stay in `F:\GTSP\GTSP-secrets`.
 
 ## 5. SignPath Foundation application
 
@@ -123,7 +123,7 @@ sign the Android APK. The APK continues to use the project's release keystore.
 
 ## 6. Android signing
 
-The existing APK is signed with `F:\GTSP-secrets\android-release.keystore`.
+The existing APK is signed with `F:\GTSP\GTSP-secrets\android-release.keystore`.
 Keep that file and password backed up offline. Losing it prevents future APK
 updates for installed users. Never upload it to GitHub.
 

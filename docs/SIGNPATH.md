@@ -59,7 +59,7 @@ From SignPath Foundation's published terms:
 5. Sign the inner `GTSP-Simulator.exe`/DLLs and then the NSIS installer/portable
    executable. Electron's nested binaries must be covered by the artifact
    configuration.
-6. Keep Android APK signing separate with `F:\GTSP-secrets\android-release.keystore`.
+6. Keep Android APK signing separate with `F:\GTSP\GTSP-secrets\android-release.keystore`.
 
 The CI workflow in `.github/workflows/signpath.yml` is a template and is skipped
 when secrets are absent.

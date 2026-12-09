@@ -1,7 +1,7 @@
 param(
     [string]$Sdk = "",
     [string]$AppDir = "",
-    [string]$Keystore = "F:\GTSP-secrets\android-release.keystore",
+    [string]$Keystore = "F:\GTSP\GTSP-secrets\android-release.keystore",
     [string]$StorePass = "",
     [string]$KeyPass = "",
     [string]$Alias = "gtsp-release",
@@ -129,7 +129,7 @@ $obfuscatedKey = [System.IO.File]::ReadAllBytes($stagedContentKey)
 if ($obfuscatedKey.Length -ne 32) {
     throw "assets/web/pack-key.bin must be exactly 32 bytes (got $($obfuscatedKey.Length))"
 }
-$rawContentKey = "F:\GTSP-secrets\pack-content-key.bin"
+$rawContentKey = "F:\GTSP\GTSP-secrets\pack-content-key.bin"
 if (Test-Path $rawContentKey) {
     $rawKey = [System.IO.File]::ReadAllBytes($rawContentKey)
     if ($rawKey.Length -ne 32) {
@@ -143,7 +143,7 @@ if (Test-Path $rawContentKey) {
 }
 
 if (-not (Test-Path (Join-Path $assetsWeb "pack-public.pem"))) {
-    $secretPub = "F:\GTSP-secrets\pack-signing-key.pub.pem"
+    $secretPub = "F:\GTSP\GTSP-secrets\pack-signing-key.pub.pem"
     if (Test-Path $secretPub) {
         Copy-Item $secretPub (Join-Path $assetsWeb "pack-public.pem") -Force
     } else {

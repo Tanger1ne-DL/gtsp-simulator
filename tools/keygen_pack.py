@@ -3,8 +3,8 @@
 
 Defaults::
 
-    private: F:\\GTSP-secrets\\pack-signing-key.pem   (PKCS#8 PEM, never commit)
-    public:  F:\\GTSP-electron\\web\\pack-public.pem
+    private: F:\\GTSP\\GTSP-secrets\\pack-signing-key.pem   (PKCS#8 PEM, never commit)
+    public:  F:\\GTSP\\GTSP-electron\\web\\pack-public.pem
 
 Existing keys are left untouched unless ``--force`` is given.  If both files
 exist and match, the command is a successful no-op.

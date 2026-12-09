@@ -12,7 +12,7 @@
 - Code-only installers/APKs contain no resource packs; the user downloads or
   imports a pack explicitly.
 - Private pack signing key, AES content key, and Android release keystore live
-  in `F:\GTSP-secrets` and must never be committed or shipped unencrypted.
+  in `F:\GTSP\GTSP-secrets` and must never be committed or shipped unencrypted.
 
 ## Update verification
 

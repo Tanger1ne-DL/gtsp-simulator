@@ -121,7 +121,7 @@ AES-256-GCM. File bytes are:
 - `target` maps contain plaintext `size` / `sha256` only.
 - The PC local server and Android `LocalContentClient` decrypt per request in
   memory; no plaintext asset is written to disk.
-- Content key: raw 32 bytes in `F:\GTSP-secrets\pack-content-key.bin`; shipped as
+- Content key: raw 32 bytes in `F:\GTSP\GTSP-secrets\pack-content-key.bin`; shipped as
   XOR-0xA7 `web/pack-key.bin` and injected at build time. It is never served to
   the page.
 - Nonces are derived deterministically from HMAC-SHA256(key, plaintext) so
@@ -140,7 +140,7 @@ AES-256-GCM. File bytes are:
 - ECDSA P-256 + SHA-256.
 - Signature is over the exact raw bytes of `pack.json` / `index.json`.
 - Public key: `web/pack-public.pem`.
-- Private key: `F:\GTSP-secrets\pack-signing-key.pem` (never committed).
+- Private key: `F:\GTSP\GTSP-secrets\pack-signing-key.pem` (never committed).
 
 ## Runtime state
 
